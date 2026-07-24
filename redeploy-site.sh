@@ -5,9 +5,8 @@ VENV="$DIR_PROJECT/python3-virtualenv"
 
 cd "$DIR_PROJECT"
 
-git fetch origin
-git reset --hard origin/main
+git fetch origin && git reset --hard origin/main
 
-"$VENV/bin/pip" install -r requirements.txt
+docker compose -f docker-compose.prod.yml down
 
-systemctl restart myportfolio
+docker compose -f docker-compose.prod.yml up -d --build
