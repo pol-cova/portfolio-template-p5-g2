@@ -64,7 +64,7 @@ experiences:
     role: "Software Engineer"
     company: "CUValles Software Development Lab"
     type: "Guadalajara, Mexico"
-    description: "Developed software projects that connected academic research, practical engineering, and real user needs."
+    description: "Developed software projects for University; including internal systems, tools, and student applications."
     tags: ["Python", "TypeScript", "Software Engineering", "ML"]
 
 education:
@@ -73,7 +73,7 @@ education:
     school: "Universidad de Guadalajara"
     location: "Guadalajara, Mexico"
     description: "I learn a lot of how things works, computer architecture, and electronics, and much more."
-    highlights: ["Embedded Systems", "Electronics", "Software"]
+    highlights: ["Embedded Systems", "Electronics", "Software", "Computer Engineering"]
 
 hobbies:
   - title: "Astrophotography"
@@ -151,6 +151,26 @@ trips:
     note: "Clear water, mountain roads, and the first fish I ever caught."
 
 apps:
+  - name: "Observe"
+    image: "apps/scope.svg"
+    stack: "Go"
+    href: "https://github.com/pol-cova/observe"
+    description: "A live terminal monitoring cockpit for CPU, memory, disk, network, ports, and busy processes."
+  - name: "GoGinit"
+    image: "apps/scope.svg"
+    stack: "Go"
+    href: "https://github.com/pol-cova/GoGinit"
+    description: "GoGinit is a user-friendly CLI tool that helps you quickly set up new Go backend projects with a choice of popular frameworks like Echo and Gin."
+  - name: "Marmot"
+    image: "apps/scope.svg"
+    stack: "Go, S3"
+    href: "https://github.com/pol-cova/marmot-cli"
+    description: "Marmot is a database backup tool that automatically backs up MySQL, PostgreSQL, and MongoDB to S3-compatible storage or local disk."
+  - name: "termkit-go"
+    image: "apps/scope.svg"
+    stack: "Go"
+    href: "https://github.com/pol-cova/termkit-go"
+    description: "Composable charts, motion, and polished terminal UI components for Go CLIs and TUIs."
   - name: "Gessi"
     image: "apps/gessi.svg"
     stack: "CSS · Web Components"
@@ -171,8 +191,3 @@ apps:
     stack: "Chrome Extension · JavaScript"
     href: "https://github.com/pol-cova/Scope"
     description: "A browser extension that opens relevant documentation for highlighted words without leaving the page."
-  - name: "UCM"
-    image: "apps/ucm.svg"
-    stack: "React · Canvas 2D"
-    href: "https://github.com/pol-cova/UCM"
-    description: "An interactive uniform circular motion simulator for visualizing vectors and physics concepts."
