@@ -1,6 +1,8 @@
+import json
 import os
 import re
 import hashlib
+import urllib.request
 from datetime import datetime
 
 import yaml
@@ -8,6 +10,7 @@ from flask import Flask, render_template, request
 from peewee import CharField, DateTimeField, Model, MySQLDatabase, SqliteDatabase, TextField
 from playhouse.shortcuts import model_to_dict
 
+PORTFOLIO_API_URL = "https://www.paulcontre.com/api/portfolio"
 
 app = Flask(__name__)
 app.config["FLASK_DEBUG"] = os.environ.get("FLASK_DEBUG", 0)
@@ -44,11 +47,57 @@ class TimelinePost(Model):
 mydb.connect()
 mydb.create_tables([TimelinePost])
 
-@app.context_processor
-def inject_globals():
+def load_site_data():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(base_dir, "data.yml"), "r", encoding="utf-8") as file:
-        data = yaml.safe_load(file) or {}
+        return yaml.safe_load(file) or {}
+
+
+def fetch_portfolio_apps():
+    if os.environ.get("TESTING") == "true":
+        return None
+
+    try:
+        request = urllib.request.Request(
+            PORTFOLIO_API_URL,
+            headers={"Accept": "application/json"},
+        )
+        with urllib.request.urlopen(request, timeout=5) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except Exception:
+        return None
+
+    items = []
+    for entry in payload.get("apps") or []:
+        items.append(
+            {
+                "name": entry.get("title", "Untitled"),
+                "href": entry.get("url", "#"),
+                "description": entry.get("subtitle") or "Available on the App Store.",
+                "stack": "App Store",
+            }
+        )
+    for entry in payload.get("projects") or []:
+        items.append(
+            {
+                "name": entry.get("title", "Untitled"),
+                "href": entry.get("href", "#"),
+                "description": entry.get("description", ""),
+                "stack": "Project",
+            }
+        )
+    return items
+
+
+@app.context_processor
+def inject_globals():
+    data = load_site_data()
+    live_apps = fetch_portfolio_apps()
+    if live_apps:
+        data["apps"] = live_apps
+        data["apps_source"] = "live"
+    else:
+        data["apps_source"] = "local"
     return {
         **data,
         "current_year": datetime.now().year,

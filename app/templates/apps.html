@@ -20,7 +20,7 @@
     <gessi-toolbar slot="toolbar" label="Application controls">
         <a href="{{ profile.socials[1].href }}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:{{ profile.email }}">Contact Developer</a>
-        <gessi-tooltip text="Projects are configured in app/data.yml">
+        <gessi-tooltip text="{% if apps_source == 'live' %}Synced from paulcontre.com/api/portfolio{% else %}Fallback: app/data.yml{% endif %}">
             <button type="button">Info</button>
         </gessi-tooltip>
     </gessi-toolbar>
@@ -31,7 +31,7 @@
             href="{{ app_item.href }}"
             target="_blank"
             rel="noopener noreferrer"
-            src="{{ url_for('static', filename='img/' + app_item.image) }}"
+            src="{{ url_for('static', filename='img/apps/scope.svg') }}"
             label="{{ app_item.name }}">
         </gessi-icon>
         {% endfor %}
@@ -53,7 +53,7 @@
         {% for app_item in apps %}
         <article class="portfolio-app-card">
             <gessi-media
-                src="{{ url_for('static', filename='img/' + app_item.image) }}"
+                src="{{ url_for('static', filename='img/apps/scope.svg') }}"
                 alt="{{ app_item.name }} application icon"
                 effect="pixel"
                 aspect="1 / 1">
