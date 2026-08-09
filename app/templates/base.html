@@ -9,7 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0-beta5/dist/htmx.min.js" integrity="sha384-5dnhUXCt1hXGvYrjAnKwgNX3I8xtIJiW6eIHIbeo7oWyXv2XpWYC/rl+ZiWfuYO5" crossorigin="anonymous"></script>
     <link
         rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/pol-cova/gessi@main/dist/gessi.css"
+        href="https://cdn.jsdelivr.net/npm/@pol-cova/gessi@0.5.0/dist/gessi.css"
         data-gessi-styles>
     <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" type="image/x-icon">
     <title>{% block title %}{{ profile.name }}{% endblock %}</title>
@@ -115,7 +115,7 @@
 
     <script
         type="module"
-        src="https://cdn.jsdelivr.net/gh/pol-cova/gessi@main/dist/gessi.js"></script>
+        src="https://cdn.jsdelivr.net/npm/@pol-cova/gessi@0.5.0/dist/gessi.js"></script>
     <script src="{{ url_for('static', filename='js/game.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
