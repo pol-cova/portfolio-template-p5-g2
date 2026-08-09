@@ -17,6 +17,13 @@ class AppTestCase(unittest.TestCase):
         title = html.split("<title>", 1)[1].split("</title>", 1)[0].strip()
         assert title != ""
 
+    def test_apps_page_uses_local_fallback_in_tests(self):
+        response = self.client.get("/apps")
+        assert response.status_code == 200
+        html = response.get_data(as_text=True)
+        assert "Observe" in html
+        assert "Fallback: app/data.yml" in html
+
     def test_timeline(self):
         response = self.client.get("/api/timeline_post")
         assert response.status_code == 200
