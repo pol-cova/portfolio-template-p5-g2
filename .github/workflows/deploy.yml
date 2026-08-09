@@ -7,9 +7,13 @@ on:
   workflow_dispatch:
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   deploy:
-    name: "Deploy to VPS"
+    name: Deploy to VPS
     runs-on: ubuntu-latest
+    needs: test
     steps:
       - name: Configure SSH
         run: |
@@ -30,3 +34,31 @@ jobs:
 
       - name: Deploy site
         run: ssh my-vps '~/redeploy-site.sh'
+
+  notify-success:
+    name: Deployment succeeded
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: success()
+    steps:
+      - name: Send Discord message
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          curl -fsS -H "Content-Type: application/json" \
+            -d "{\"content\": \"✅ Deployment successful for ${GITHUB_REPOSITORY} (<${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}|view run>)\"}" \
+            "$DISCORD_WEBHOOK"
+
+  notify-failure:
+    name: Deployment failed
+    runs-on: ubuntu-latest
+    needs: [test, deploy]
+    if: always() && (needs.test.result == 'failure' || needs.deploy.result == 'failure')
+    steps:
+      - name: Send Discord message
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          curl -fsS -H "Content-Type: application/json" \
+            -d "{\"content\": \"🚨 Deployment Failed for ${GITHUB_REPOSITORY} (<${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}|view run>)\"}" \
+            "$DISCORD_WEBHOOK"
