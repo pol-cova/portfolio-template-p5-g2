@@ -1,0 +1,16 @@
+<div class="portfolio-stack">
+    <gessi-meter id="meter-cpu" label="CPU" value="{{ system.cpu }}"></gessi-meter>
+    <gessi-meter id="meter-memory" label="{{ system.memory_label }}" value="{{ system.memory }}"></gessi-meter>
+    <gessi-meter id="meter-disk" label="Disk" value="{{ system.disk }}"></gessi-meter>
+    <ul class="system-ram" id="system-ram" aria-label="RAM by container">
+        {% for user in system.ram_users %}
+        <li style="--ram: {{ user.share }}%">
+            <span>{{ user.name }}</span>
+            <span>{{ user.text }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% if oob %}
+<div id="system-status-bar" hx-swap-oob="innerHTML">{{ system.status }}</div>
+{% endif %}

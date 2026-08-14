@@ -70,16 +70,17 @@ desktop_content %}
     title="System Status"
     x="73%"
     y="455px"
-    width="260px"
-    status="All systems operational"
+    width="280px"
     draggable
     minimizable
 >
-    <div class="portfolio-stack">
-        <gessi-meter label="Coffe today" value="100"></gessi-meter>
-        <gessi-meter label="Fun" value="88"></gessi-meter>
-        <gessi-meter label="Computer Science" value="82"></gessi-meter>
-        <gessi-meter label="iOS Apps" value="76"></gessi-meter>
+    <div slot="status" id="system-status-bar">{{ system.status }}</div>
+    <div
+        id="system-health"
+        hx-get="{{ url_for('system_status') }}"
+        hx-trigger="every 15s"
+    >
+        {% include "partials/_system_status.html" %}
     </div>
 </gessi-window>
 
