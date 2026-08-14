@@ -33,6 +33,11 @@ class AppTestCase(unittest.TestCase):
         assert payload["ram_users"][0]["name"] == "Grafana"
         assert "3/3 up" in payload["status"]
 
+    def test_health_json(self):
+        response = self.client.get("/health")
+        assert response.status_code == 200
+        assert response.get_json() == {"status": "ok", "mysql": "up"}
+
     def test_system_status_htmx_returns_html(self):
         response = self.client.get("/api/status", headers={"HX-Request": "true"})
         assert response.status_code == 200
