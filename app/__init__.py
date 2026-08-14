@@ -10,6 +10,8 @@ from flask import Flask, render_template, request
 from peewee import CharField, DateTimeField, Model, MySQLDatabase, SqliteDatabase, TextField
 from playhouse.shortcuts import model_to_dict
 
+from .status import get_system_status
+
 PORTFOLIO_API_URL = "https://www.paulcontre.com/api/portfolio"
 
 app = Flask(__name__)
@@ -155,9 +157,17 @@ def delete_timeline_posts_by_name():
     return {"error": "Missing name"}, 400
 
 # web routes
+@app.route("/api/status")
+def system_status():
+    payload = get_system_status()
+    if request.headers.get("HX-Request"):
+        return render_template("partials/_system_status.html", system=payload, oob=True)
+    return payload
+
+
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", system=get_system_status())
 
 
 @app.route("/experience")

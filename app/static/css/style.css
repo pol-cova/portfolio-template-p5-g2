@@ -23,6 +23,29 @@ gessi-desktop {
     gap: 10px;
 }
 
+.system-ram {
+    display: grid;
+    gap: 7px;
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px solid currentColor;
+}
+
+.system-ram li {
+    display: grid;
+    gap: 3px;
+    grid-template-columns: 1fr auto;
+}
+
+.system-ram li::after {
+    background: currentColor;
+    content: "";
+    grid-column: 1 / -1;
+    height: 4px;
+    width: var(--ram, 0%);
+}
+
 .timeline-content-field {
     min-height: 150px;
     resize: vertical;

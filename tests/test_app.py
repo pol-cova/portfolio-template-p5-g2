@@ -16,6 +16,30 @@ class AppTestCase(unittest.TestCase):
         assert "<title>" in html and "</title>" in html
         title = html.split("<title>", 1)[1].split("</title>", 1)[0].strip()
         assert title != ""
+        assert 'id="system"' in html
+        assert 'id="meter-cpu"' in html
+        assert "Grafana" in html
+        assert "3/3 up" in html
+
+    def test_system_status_json(self):
+        response = self.client.get("/api/status")
+        assert response.status_code == 200
+        payload = response.get_json()
+        assert payload["level"] == "ok"
+        assert payload["targets_up"] == 3
+        assert payload["cpu"] == 4
+        assert payload["memory"] == 41
+        assert payload["disk"] == 45
+        assert payload["ram_users"][0]["name"] == "Grafana"
+        assert "3/3 up" in payload["status"]
+
+    def test_system_status_htmx_returns_html(self):
+        response = self.client.get("/api/status", headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        html = response.get_data(as_text=True)
+        assert "gessi-meter" in html
+        assert "Grafana" in html
+        assert "system-status-bar" in html
 
     def test_apps_page_uses_local_fallback_in_tests(self):
         response = self.client.get("/apps")
