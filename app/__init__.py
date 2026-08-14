@@ -157,6 +157,17 @@ def delete_timeline_posts_by_name():
     return {"error": "Missing name"}, 400
 
 # web routes
+@app.route("/health")
+def health():
+    try:
+        if mydb.is_closed():
+            mydb.connect()
+        mydb.execute_sql("SELECT 1")
+    except Exception:
+        return {"status": "down", "mysql": "down"}, 503
+    return {"status": "ok", "mysql": "up"}
+
+
 @app.route("/api/status")
 def system_status():
     payload = get_system_status()
